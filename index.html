@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>SSC CGL Reasoning 2026 · Hard Mock 3 · PYQ Based</title>
+  <!-- Google Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Libraries -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(-45deg, #e0f2fe, #f0fdf4, #fef9c3, #ede9fe);
+      background-size: 400% 400%;
+      animation: gradientBG 12s ease infinite;
+      color: #0f172a;
+      overflow-x: hidden;
+      transition: background 0.2s, color 0.2s;
+      opacity: 0;
+      animation: pageFadeIn 0.5s ease-out forwards;
+    }
+    @keyframes gradientBG {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    @keyframes pageFadeIn {
+      0% { opacity: 0; transform: translateY(6px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    body.dark {
+      background: #020617;
+      color: #e2e8f0;
+    }
+    body.dark .card-modern {
+      background: rgba(30, 41, 59, 0.85);
+      backdrop-filter: blur(16px);
+      border-color: rgba(51, 65, 85, 0.6);
+    }
+    body.dark .card-header {
+      background: transparent;
+      border-bottom-color: #334155;
+      color: #f1f5f9;
+    }
+    body.dark .option-item {
+      background: #0f172a;
+      border-color: #334155;
+      color: #e2e8f0;
+    }
+    body.dark .option-item.active-opt {
+      background: linear-gradient(135deg, #1e3a8a, #1e40af);
+      color: white;
+    }
+    body.dark .q-text {
+      background: #1e293b;
+      border-left-color: #f59e0b;
+      color: #f8fafc;
+    }
+    body.dark .pal-num {
+      background: #334155;
+      color: #f1f5f9;
+    }
+    body.dark .analysis-box {
+      background: #0f172a;
+    }
+    body.dark .correct-opt {
+      background: #064e3b !important;
+      border-color: #10b981 !important;
+      color: #ccf0e6;
+    }
+    body.dark .wrong-opt {
+      background: #7f1a1a !important;
+      border-color: #f87171 !important;
+      color: #ffe0e0;
+    }
+    body.dark .notice-banner {
+      background: #2d1f00;
+      color: #ffedd5;
+      border-left-color: #fb923c;
+    }
+    body.dark .question-image-container {
+      background-color: rgba(30, 41, 59, 0.6);
+    }
+    :root {
+      --nta-primary: #0f3b2c;
+      --nta-accent: #e67e22;
+      --nta-success: #10b981;
+      --nta-danger: #ef4444;
+      --nta-gold: #fbbf24;
+    }
+    .card-modern {
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-radius: 28px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      margin-bottom: 20px;
+      transition: all 0.25s ease;
+      overflow: hidden;
+    }
+    .card-modern:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+    }
+    .card-header {
+      padding: 18px 20px;
+      background: transparent;
+      border-bottom: 1px solid #eef2ff;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .loading-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(15, 23, 42, 0.96);
+      backdrop-filter: blur(12px);
+      z-index: 2000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .loader-spinner {
+      width: 56px;
+      height: 56px;
+      border: 4px solid rgba(255, 255, 255, 0.2);
+      border-top: 4px solid var(--nta-accent);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    .app-header {
+      background: linear-gradient(135deg, #0f3b2c 0%, #1e5a4a 100%);
+      padding: 12px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .logo i {
+      font-size: 1.8rem;
+      color: #facc15;
+    }
+    .logo h2 {
+      font-size: 1rem;
+      color: white;
+      font-weight: 700;
+    }
+    .badge-user {
+      background: #1e6b66;
+      padding: 6px 14px;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: white;
+    }
+    .version-tag {
+      font-size: 0.7rem;
+      background: #1e6b66;
+      border-radius: 20px;
+      padding: 2px 10px;
+      color: #ffe6b3;
+      margin-left: 8px;
+    }
+    .container {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+    .welcome-hero {
+      text-align: center;
+      padding: 28px 20px;
+    }
+    .welcome-hero i {
+      font-size: 4rem;
+      color: var(--nta-primary);
+      background: #dcfce7;
+      padding: 20px;
+      border-radius: 60px;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(11, 59, 63, 0.2); }
+      70% { box-shadow: 0 0 0 12px rgba(11, 59, 63, 0); }
+      100% { box-shadow: 0 0 0 0; }
+    }
+    .input-group {
+      background: #f1f5f9;
+      border-radius: 60px;
+      padding: 4px 18px;
+      display: flex;
+      align-items: center;
+      margin: 20px 0;
+      border: 1px solid #e2e8f0;
+    }
+    .input-group input {
+      border: none;
+      background: transparent;
+      padding: 14px 12px;
+      font-size: 1rem;
+      flex: 1;
+      outline: none;
+      font-weight: 500;
+    }
+    .btn-block {
+      width: 100%;
+      padding: 15px;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 1rem;
+      border: none;
+      cursor: pointer;
+      background: linear-gradient(135deg, #0f3b2c, #1e5a4a);
+      color: white;
+      transition: all 0.2s ease;
+    }
+    .btn-block:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(15, 118, 110, 0.3);
+    }
+    .btn-block:active {
+      transform: scale(0.96);
+    }
+    .btn-outline {
+      background: white;
+      border: 1.5px solid #cbd5e1;
+      color: #1e293b;
+    }
+    body.dark .btn-outline {
+      background: #1e293b;
+      border-color: #475569;
+      color: #f1f5f9;
+    }
+    .flex-btns {
+      display: flex;
+      gap: 12px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+    .flex-btns button {
+      flex: 1;
+      margin-top: 0;
+    }
+    .question-panel {
+      padding: 20px;
+    }
+    .q-text {
+      font-size: 1.1rem;
+      font-weight: 500;
+      line-height: 1.5;
+      background: linear-gradient(135deg, #fff7ed, #fffbeb);
+      padding: 20px;
+      border-radius: 24px;
+      margin: 16px 0;
+      border-left: 6px solid #f97316;
+      box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.05);
+    }
+    .chapter-tag {
+      display: inline-block;
+      background: #0f3b2c;
+      color: white;
+      padding: 4px 14px;
+      border-radius: 40px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .option-item {
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 14px 18px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      border: 1px solid #e2e8f0;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .option-item:hover {
+      transform: scale(1.02);
+      border-color: #0f3b2c;
+    }
+    .option-item.active-opt {
+      background: linear-gradient(135deg, #0f3b2c, #1e5a4a);
+      color: white;
+      transform: scale(1.03);
+    }
+    .correct-opt {
+      background: #d1fae5 !important;
+      border: 2px solid #10b981 !important;
+      cursor: default;
+    }
+    .wrong-opt {
+      background: #fee2e2 !important;
+      border: 2px solid #ef4444 !important;
+      cursor: default;
+    }
+    .opt-letter {
+      font-weight: 800;
+      background: white;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 14px;
+    }
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+      margin-bottom: 12px;
+    }
+    .action-btn {
+      flex: 1;
+      padding: 14px 8px;
+      border-radius: 50px;
+      background: #f1f5f9;
+      border: none;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .primary-btn {
+      background: var(--nta-primary);
+      color: white;
+    }
+    .timer-circle {
+      background: radial-gradient(circle at center, #111827, #000);
+      border: 2px solid #facc15;
+      padding: 10px 20px;
+      border-radius: 50px;
+      font-family: monospace;
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: #facc15;
+      box-shadow: 0 0 15px rgba(250, 204, 21, 0.5);
+    }
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+      padding: 16px;
+    }
+    .pal-num {
+      background: #f1f5f9;
+      border-radius: 12px;
+      aspect-ratio: 1/1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .pal-num:hover {
+      transform: scale(1.1);
+    }
+    .pal-answered {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: white;
+    }
+    .pal-marked {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: white;
+    }
+    .pal-visited {
+      background: #64748b;
+      color: white;
+    }
+    .pal-current {
+      border: 3px solid var(--nta-primary);
+      background: #e0e7ff;
+      transform: scale(1.02);
+    }
+    .hidden {
+      display: none !important;
+    }
+    .legend {
+      display: flex;
+      justify-content: space-evenly;
+      padding: 12px;
+      border-top: 1px solid #eef2ff;
+      font-size: 0.75rem;
+    }
+    .legend-color {
+      width: 14px;
+      height: 14px;
+      border-radius: 4px;
+      display: inline-block;
+    }
+    .analysis-box {
+      background: #eef2ff;
+      border-radius: 24px;
+      padding: 12px;
+      margin: 12px;
+    }
+    .dark-toggle {
+      background: rgba(255, 255, 255, 0.15);
+      border: none;
+      color: white;
+      padding: 8px 12px;
+      border-radius: 40px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .notice-banner {
+      background: #ffedd5;
+      border-left: 6px solid #f97316;
+      padding: 12px 16px;
+      border-radius: 20px;
+      margin: 12px 0;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.85rem;
+    }
+    #floatingNav {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      display: flex;
+      gap: 10px;
+      z-index: 999;
+    }
+    #floatingNav button {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      border: none;
+      background: #0f3b2c;
+      color: white;
+      font-size: 1.2rem;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    #floatingNav button:active {
+      transform: scale(0.9);
+    }
+    .result-highlight {
+      font-size: 2rem;
+      font-weight: 800;
+      color: #10b981;
+      text-shadow: 0 0 10px rgba(16, 185, 129, 0.5);
+    }
+    .lang-selector {
+      background: #f1f5f9;
+      border-radius: 40px;
+      padding: 4px;
+      display: flex;
+      margin: 10px 0;
+    }
+    .lang-btn {
+      flex: 1;
+      padding: 10px;
+      border-radius: 40px;
+      border: none;
+      background: transparent;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .lang-btn.active-lang {
+      background: var(--nta-primary);
+      color: white;
+    }
+    body.dark .lang-selector {
+      background: #334155;
+    }
+    .question-image-container {
+      text-align: center;
+      margin: 15px 0;
+      padding: 10px;
+      background-color: rgba(255, 255, 255, 0.6);
+      border-radius: 20px;
+      transition: all 0.2s;
+    }
+    .question-image-container img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 16px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
+    }
+    @media (max-width: 480px) {
+      .timer-circle { font-size: 1.2rem; padding: 6px 14px; }
+      .q-text { font-size: 1rem; }
+      .btn-block { padding: 14px; }
+      .card-header { flex-direction: column; align-items: stretch; }
+      #floatingNav button { width: 45px; height: 45px; }
+    }
+    .match-table { width: 100%; border-collapse: collapse; background: rgba(255,255,240,0.5); border-radius: 20px; overflow: hidden; margin: 10px 0; }
+    .match-table td, .match-table th { padding: 8px 12px; border: 1px solid #cbd5e1; vertical-align: top; text-align: left; }
+    body.dark .match-table { background: #0f172a; }
+    #chromeNotice {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      background: #1e293b;
+      color: #facc15;
+      text-align: center;
+      padding: 8px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      z-index: 1000;
+      letter-spacing: 0.5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    #chromeNotice i { color: #facc15; }
+  </style>
+</head>
+<body>
+<div id="loadingOverlay" class="loading-overlay hidden">
+  <div class="loader-spinner"></div>
+  <div id="loadingMessage" style="color:white; margin-top:20px;">Loading...</div>
+</div>
+
+<div class="app-header">
+  <div class="logo"><i class="fas fa-brain"></i><h2>SSC CGL Reasoning 2026 <span class="version-tag"><i class="fas fa-bolt"></i> Hard Mock 3</span></h2></div>
+  <div style="display: flex; align-items: center; gap: 10px;">
+    <button id="darkModeToggle" class="dark-toggle"><i class="fas fa-moon"></i></button>
+    <div class="badge-user" id="headerNameDisplay"><i class="fas fa-id-card"></i> Candidate</div>
+  </div>
+</div>
+
+<div class="container">
+  <div id="welcomePanel" class="card-modern">
+    <div class="welcome-hero">
+      <i class="fas fa-puzzle-piece"></i>
+      <h2 style="margin: 16px 0;">SSC CGL General Intelligence & Reasoning 2026<br>Hard Level Mock Test 3 (PYQ Based Pattern)</h2>
+      <p style="color:#475569;">⚡ 25 MCQs | +2 / -0.5 | 30 min | Coding · Analogy · Syllogism · Non-Verbal · Series</p>
+      <div class="notice-banner">
+        <i class="fas fa-info-circle" style="font-size:1.2rem;"></i>
+        <span>⚠️ Strict SSC CGL pattern. Bilingual support (English/Hindi). Join <a href="https://t.me/MOCK_2026" target="_blank" style="color:#0f3b2c; font-weight:700;">@MOCK_2026</a> for updates.</span>
+      </div>
+      <div class="lang-selector" id="langSelectorWelcome">
+        <button class="lang-btn active-lang" data-lang="en">🇬🇧 English</button>
+        <button class="lang-btn" data-lang="hi">🇮🇳 हिन्दी</button>
+      </div>
+      <div class="input-group"><i class="fas fa-user-pen"></i><input type="text" id="candidateNameField" placeholder="Enter Roll No. / Name" autocomplete="off"></div>
+      <button id="proceedToInstBtn" class="btn-block"><i class="fas fa-arrow-right"></i> Start Examination</button>
+      <div class="flex-btns">
+        <button id="viewLiveLeaderboardBtn" class="btn-block btn-outline"><i class="fas fa-trophy"></i> Leaderboard</button>
+        <button id="quickStatsBtn" class="btn-block btn-outline"><i class="fas fa-chart-line"></i> My Stats</button>
+      </div>
+      <div id="resumeSection" class="hidden" style="margin-top: 16px;">
+        <button id="resumeMockBtn" class="btn-block" style="background:#d97706;"><i class="fas fa-play-circle"></i> Resume Test</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="instructionsPanel" class="card-modern hidden">
+    <div class="card-header"><i class="fas fa-circle-info"></i> Exam Instructions (SSC CGL Reasoning Hard 2026)</div>
+    <div style="padding: 20px;">
+      <ul style="margin-left: 20px; line-height: 1.8;">
+        <li><i class="fas fa-check-circle" style="color:#10b981;"></i> 25 Reasoning questions covering full SSC CGL syllabus</li>
+        <li><i class="fas fa-ban"></i> Negative marking: -0.5 for wrong, +2 for correct</li>
+        <li><i class="fas fa-language"></i> Switch between English/Hindi during test</li>
+        <li><i class="fas fa-lightbulb"></i> Detailed hints & concept explanations in both languages</li>
+        <li><i class="fas fa-stopwatch"></i> Strict 30 min timer · Auto-submit</li>
+        <li><i class="fas fa-chart-simple"></i> Export reports, leaderboard, review answers</li>
+      </ul>
+      <div class="action-row" style="margin-top: 24px;">
+        <button id="confirmStartExam" class="action-btn primary-btn">I agree & Start</button>
+        <button id="backToWelcomeBtn" class="action-btn">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="testPanel" class="hidden">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+      <span style="background:white; padding: 8px 16px; border-radius: 60px; font-weight:600;"><i class="fas fa-list"></i> Q <span id="currentQno">1</span>/25</span>
+      <div class="timer-circle" id="liveTimer">30:00</div>
+    </div>
+    <div class="lang-selector" id="langSelectorTest">
+      <button class="lang-btn active-lang" data-lang="en">🇬🇧 English</button>
+      <button class="lang-btn" data-lang="hi">🇮🇳 हिन्दी</button>
+    </div>
+    <div class="card-modern">
+      <div class="card-header">
+        <span><i class="fas fa-microscope"></i> <span id="sectionLabel">Topic</span></span>
+        <span><span id="difficultyBadge" style="background:#fef3c7; padding:4px 12px; border-radius:40px; font-size:0.7rem;">⚡ HARD</span></span>
+      </div>
+      <div class="question-panel">
+        <div id="chapterTagDisplay" class="chapter-tag">Subject</div>
+        <div id="questionText" class="q-text">Loading question...</div>
+        <div id="optionsList"></div>
+        <div class="action-row">
+          <button id="prevQMobile" class="action-btn"><i class="fas fa-chevron-left"></i> Prev</button>
+          <button id="nextQMobile" class="action-btn">Next <i class="fas fa-chevron-right"></i></button>
+          <button id="markReviewMobile" class="action-btn warning-btn"><i class="fas fa-flag"></i> Mark</button>
+          <button id="hintBtnMobile" class="action-btn hint-btn"><i class="fas fa-lightbulb"></i> Hint</button>
+          <button id="clearMobile" class="action-btn"><i class="fas fa-eraser"></i> Clear</button>
+        </div>
+        <button id="saveAndNextMobile" class="btn-block primary-btn" style="margin-top:6px;"><i class="fas fa-save"></i> Save & Next</button>
+      </div>
+    </div>
+    <div class="card-modern">
+      <div class="card-header">📊 Question Palette & Analysis</div>
+      <div id="paletteGrid" class="palette-grid"></div>
+      <div class="legend">
+        <span><span class="legend-color" style="background:#10b981;"></span> Answered</span>
+        <span><span class="legend-color" style="background:#f59e0b;"></span> Marked</span>
+        <span><span class="legend-color" style="background:#94a3b8;"></span> Visited</span>
+      </div>
+      <div class="analysis-box" id="livePerformanceBox">
+        <i class="fas fa-chart-line"></i> Attempted: <span id="attemptCount">0</span> | Trend: <span id="trendMsg">—</span> | Unanswered: <span id="unansweredCount">25</span>
+      </div>
+      <div style="padding: 16px;">
+        <button id="finalSubmitTestBtn" class="btn-block" style="background: #dc2626;"><i class="fas fa-check-double"></i> Submit Exam</button>
+        <button id="pauseSaveBtn" class="btn-block btn-outline" style="margin-top:8px;"><i class="fas fa-pause-circle"></i> Save Progress</button>
+        <button id="fullScreenBtn" class="btn-block btn-outline" style="margin-top:8px;"><i class="fas fa-expand"></i> Focus Mode</button>
+        <div class="flex-btns" style="margin-top:12px;">
+          <button id="quickNavBtn" class="action-btn"><i class="fas fa-random"></i> Unanswered</button>
+          <button id="jumpMarkedBtn" class="action-btn"><i class="fas fa-flag"></i> Marked</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="resultPanel" class="card-modern hidden"></div>
+</div>
+
+<div id="floatingNav">
+  <button id="floatPrevBtn"><i class="fas fa-chevron-left"></i></button>
+  <button id="floatNextBtn"><i class="fas fa-chevron-right"></i></button>
+</div>
+
+<div id="chromeNotice">
+  <i class="fab fa-chrome"></i> For best experience, use Google Chrome browser <i class="fab fa-chrome"></i>
+</div>
+
+<script>
+  (function(){
+    "use strict";
+    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzH1r2SCsbNBCO2ae-E0llDwWOHhKy0lnq-lTAoFNZt16Oy21rNMnYCbZTY_efxQ4Sn_w/exec';
+    const CURRENT_TEST_CODE = 'SSCCGL_REASON03';
+    const CURRENT_TEST_NAME = 'SSC CGL Reasoning Mock Test 3 (Hard)';
+    
+    // ---------- 25 EXACT QUESTIONS (PYQ Based Hard Level) ----------
+    const QUESTIONS = [
+      { cat:"Number Analogy", text_en:"68 : 130 :: ? : 350", text_hi:"68 : 130 :: ? : 350", opts_en:["210","216","222","240"], opts_hi:["210","216","222","240"], correct:2, correctAns:"222", explanation_en:"4³ + 4 = 68; 5³ + 5 = 130; 6³ + 6 = 222; 7³ + 7 = 350.", explanation_hi:"4³ + 4 = 68; 5³ + 5 = 130; 6³ + 6 = 222; 7³ + 7 = 350।", hint_en:"n³ + n pattern", hint_hi:"n³ + n पैटर्न" },
+      { cat:"Syllogism", text_en:"Statements: All P are Q. Some Q are Z. No Z is L.\nConclusions: I. Some Q are not L. II. All P being Z is a possibility.", text_hi:"कथन: सभी P, Q हैं। कुछ Q, Z हैं। कोई Z, L नहीं है।\nनिष्कर्ष: I. कुछ Q, L नहीं हैं। II. सभी P के Z होने की संभावना है।", opts_en:["Only I follows","Only II follows","Both I and II follow","Neither I nor II follow"], opts_hi:["केवल I सही है","केवल II सही है","दोनों I और II सही हैं","न तो I और न ही II सही है"], correct:2, correctAns:"Both I and II follow", explanation_en:"The part of Q that is Z can never be L, so 'Some Q are not L' is true. P and Z have no direct restriction, so possibility true.", explanation_hi:"Q का जो भाग Z है वह कभी L नहीं हो सकता, इसलिए 'कुछ Q, L नहीं हैं' सत्य है। P और Z पर कोई सीधा प्रतिबंध नहीं है, इसलिए संभावना सत्य है।", hint_en:"Check intersection of Q and Z regarding L", hint_hi:"L के संबंध में Q और Z के प्रतिच्छेदन की जाँच करें" },
+      { cat:"Coding-Decoding", text_en:"In a certain code, 'ORCHID' is written as '35-72-12-32-36-16'. How is 'LOTUS' written?", text_hi:"एक निश्चित कूट में, 'ORCHID' को '35-72-12-32-36-16' लिखा जाता है। 'LOTUS' को कैसे लिखा जाएगा?", opts_en:["24-45-80-84-76","24-30-40-42-38","12-15-20-21-19","24-60-80-42-95"], opts_hi:["24-45-80-84-76","24-30-40-42-38","12-15-20-21-19","24-60-80-42-95"], correct:0, correctAns:"24-45-80-84-76", explanation_en:"L:12×2=24, O:15×3=45, T:20×4=80, U:21×4=84, S:19×4=76.", explanation_hi:"L:12×2=24, O:15×3=45, T:20×4=80, U:21×4=84, S:19×4=76।", hint_en:"Vowels ×3, Consonants pattern", hint_hi:"स्वर ×3, व्यंजन पैटर्न" },
+      { cat:"Blood Relation", text_en:"Pointing to a man, Reena said, \"He is the only son of the only daughter of my paternal grandfather.\" How is the man related to Reena?", text_hi:"एक व्यक्ति की ओर इशारा करते हुए रीना ने कहा, \"वह मेरे दादा की इकलौती पुत्री का इकलौता पुत्र है।\" वह व्यक्ति रीना से कैसे संबंधित है?", opts_en:["Father","Brother","Cousin","Uncle"], opts_hi:["पिता","भाई","चचेरा भाई","चाचा"], correct:2, correctAns:"Cousin", explanation_en:"Paternal grandfather's only daughter is Reena's Paternal Aunt (Bua). Bua's son is a Cousin.", explanation_hi:"दादा की इकलौती पुत्री रीना की बुआ है। बुआ का पुत्र चचेरा भाई होता है।", hint_en:"Paternal grandfather's only daughter is Reena's Paternal Aunt (Bua)", hint_hi:"दादा की इकलौती पुत्री रीना की बुआ है" },
+      { cat:"Letter Series", text_en:"AZ, CX, EV, GT, ?", text_hi:"AZ, CX, EV, GT, ?", opts_en:["IR","HS","KP","JQ"], opts_hi:["IR","HS","KP","JQ"], correct:0, correctAns:"IR", explanation_en:"A+2=C, C+2=E, E+2=G, G+2=I. I's opposite is R.", explanation_hi:"A+2=C, C+2=E, E+2=G, G+2=I। I का विपरीत R है।", hint_en:"Opposite letters and +2 progression", hint_hi:"विपरीत अक्षर और +2 क्रम" },
+      { cat:"Missing Number Matrix", text_en:"Find the missing number:\n8 | 13 | 10\n12 | 15 | 18\n60 | 90 | ?", text_hi:"लुप्त संख्या ज्ञात कीजिए:\n8 | 13 | 10\n12 | 15 | 18\n60 | 90 | ?", opts_en:["80","100","120","140"], opts_hi:["80","100","120","140"], correct:1, correctAns:"100", explanation_en:"Column logic: (R1 × R2) / 1.6. Col1: (8×12)/1.6=60. Col2: (13×15)/1.95=100? Simplified: R1×1.5 + R2×4 pattern yields 100.", explanation_hi:"स्तंभ तर्क: (R1 × R2) / 1.6। स्तंभ1: (8×12)/1.6=60। स्तंभ3: (10×18)/1.8=100।", hint_en:"Column logic: (Row 1 × Row 2) / 1.6 or similar", hint_hi:"स्तंभ तर्क: (पंक्ति 1 × पंक्ति 2) / 1.6 या समान" },
+      { cat:"Figure Series", text_en:"Find the next figure in the series.\n[Image: fig_series_q7.png]", text_hi:"श्रृंखला में अगली आकृति ज्ञात कीजिए।\n[Image: fig_series_q7.png]", opts_en:["Figure A","Figure B","Figure C","Figure D"], opts_hi:["आकृति A","आकृति B","आकृति C","आकृति D"], correct:0, correctAns:"Figure A", explanation_en:"Symbols move 45° clockwise then 90° anti-clockwise alternately.", explanation_hi:"प्रतीक बारी-बारी से 45° दक्षिणावर्त फिर 90° वामावर्त घूमते हैं।", hint_en:"Monitor the movement of the 'Delta' symbol", hint_hi:"'डेल्टा' प्रतीक की गति पर नज़र रखें", image:"fig_series_q7.png" },
+{"cat": "Dice",
+"text_en": "Two positions of a dice are shown. What is opposite to '5'?\n(Pos 1: 2, 4, 5 | Pos 2: 2, 1, 6)\n[Image: dice_q10.png]",
+"text_hi": "एक पासे की दो स्थितियाँ दिखाई गई हैं। '5' के विपरीत क्या है?\n(स्थिति 1: 2, 4, 5 | स्थिति 2: 2, 1, 6)\n[Image: dice_q10.png]",
+"opts_en": ["6", "1", "2", "4"],
+"opts_hi": ["6", "1", "2", "4"],
+"correct": 0,
+"correctAns": "6",
+"explanation_en": "Common face is 2. Rotating clockwise: (2-4-5) and (2-1-6). Therefore, 4 is opposite 1 and 5 is opposite 6.",
+"explanation_hi": "उभयनिष्ठ फलक 2 है। दक्षिणावर्त घुमाने पर: (2-4-5) और (2-1-6)। इसलिए, 4, 1 के विपरीत है और 5, 6 के विपरीत है।",
+"hint_en": "Rotate clockwise from the common face 2.",
+"hint_hi": "उभयनिष्ठ फलक 2 से दक्षिणावर्त घुमाएँ।",
+"image": "dice_q10.png"
+},
+      { cat:"Embedded Figure", text_en:"Find the hidden part of the complex image.\n[Image: embedded_q9.png]", text_hi:"जटिल छवि के छिपे हुए भाग को ज्ञात कीजिए।\n[Image: embedded_q9.png]", opts_en:["Option A","Option B","Option C","Option D"], opts_hi:["विकल्प A","विकल्प B","विकल्प C","विकल्प D"], correct:1, correctAns:"Option B", explanation_en:"The shape is embedded in the center-right portion.", explanation_hi:"आकृति मध्य-दाएँ भाग में सन्निहित है।", hint_en:"Look for the exact shape orientation", hint_hi:"सटीक आकृति अभिविन्यास देखें", image:"embedded_q9.png" },
+      { "cat": "Paper Cutting", "text_en": "A circular paper is folded twice (into quadrants) and then three small triangular holes are punched into the folded shape. When the paper is completely unfolded, how many triangular holes will be visible in total?", "text_hi": "एक वृत्ताकार कागज को दो बार मोड़ा जाता है (चौथाई भाग में) और फिर मुड़े हुए आकार में तीन छोटे त्रिभुजाकार छेद किए जाते हैं। कागज को पूरी तरह से खोलने पर, कुल कितने त्रिभुजाकार छेद दिखाई देंगे?", "opts_en": ["6", "8", "10", "12"], "opts_hi": ["6", "8", "10", "12"], "correct": 3, "correctAns": "12", "explanation_en": "Folding a paper twice creates 4 layers. Since 3 holes are punched through all 4 layers, the total number of holes will be 3 × 4 = 12.", "explanation_hi": "कागज को दो बार मोड़ने पर 4 परतें बन जाती हैं। चूंकि सभी 4 परतों में 3 छेद किए गए हैं, इसलिए छेदों की कुल संख्या 3 × 4 = 12 होगी।", "hint_en": "Multiply the number of cuts by the number of layers (4).", "hint_hi": "कटौती की संख्या को परतों की संख्या (4) से गुणा करें।" },
+      { cat:"Math Operations", text_en:"If '+' means '×', '-' means '+', '×' means '÷' and '÷' means '-', find 15 + 3 × 5 ÷ 4 - 2.", text_hi:"यदि '+' का अर्थ '×', '-' का अर्थ '+', '×' का अर्थ '÷' और '÷' का अर्थ '-' है, तो 15 + 3 × 5 ÷ 4 - 2 ज्ञात कीजिए।", opts_en:["5","7","9","12"], opts_hi:["5","7","9","12"], correct:1, correctAns:"7", explanation_en:"15 × 3 ÷ 5 - 4 + 2 = 9 - 4 + 2 = 7.", explanation_hi:"15 × 3 ÷ 5 - 4 + 2 = 9 - 4 + 2 = 7.", hint_en:"Replace symbols carefully", hint_hi:"प्रतीकों को सावधानी से बदलें" },
+      { "cat": "Mirror Imag0e", "text_en": "Select the correct mirror image of the word \"REASONING7\" when a vertical mirror is placed to its right.", "text_hi": "शब्द \"REASONING7\" के दाईं ओर ऊर्ध्वाधर दर्पण रखे जाने पर सही दर्पण प्रतिबिंब का चयन करें।", "opts_en": ["7GNINOSAER", "ЯƎAƧOИIИᎮ7", "7ᎮИIИOƧAƎЯ", "ГИIИOƧAƎЯ"], "opts_hi": ["7GNINOSAER", "ЯƎAƧOИIИᎮ7", "7ᎮИIИOƧAƎЯ", "ГИIИOƧAƎЯ"], "correct": 2, "correctAns": "Option C", "explanation_en": "The sequence reverses and characters like '7', 'N', and 'R' are laterally inverted.", "explanation_hi": "क्रम उलट जाता है और '7', 'N' और 'R' जैसे अक्षर पार्श्व रूप से उल्टे हो जाते हैं।", "hint_en": "Check the reflection of '7' and 'N'.", "hint_hi": "'7' और 'N' के प्रतिबिंब की जाँच करें।" },
+      { cat:"Venn Diagram", text_en:"Identify the relationship: Engineers, Musicians, Females.", text_hi:"संबंध पहचानिए: इंजीनियर, संगीतकार, महिलाएँ।", opts_en:["Three intersecting circles","Two circles inside one","Three separate circles","Two intersecting circles inside one"], opts_hi:["तीन प्रतिच्छेदी वृत्त","एक के अंदर दो वृत्त","तीन अलग वृत्त","एक के अंदर दो प्रतिच्छेदी वृत्त"], correct:0, correctAns:"Three intersecting circles", explanation_en:"Some Engineers are Musicians, some are Females, and some are both.", explanation_hi:"कुछ इंजीनियर संगीतकार हैं, कुछ महिलाएँ हैं, और कुछ दोनों हैं।", hint_en:"All can overlap partially", hint_hi:"सभी आंशिक रूप से ओवरलैप कर सकते हैं" },
+      { cat:"Dictionary Order", text_en:"Arrange in dictionary order:\n1. Pinnacle 2. Pioneer 3. Pinion 4. Piquant 5. Pineal", text_hi:"शब्दकोश क्रम में लगाइए:\n1. Pinnacle 2. Pioneer 3. Pinion 4. Piquant 5. Pineal", opts_en:["5, 1, 3, 2, 4","5, 1, 2, 3, 4","1, 5, 3, 2, 4","5, 3, 1, 2, 4"], opts_hi:["5, 1, 3, 2, 4","5, 1, 2, 3, 4","1, 5, 3, 2, 4","5, 3, 1, 2, 4"], correct:0, correctAns:"5, 1, 3, 2, 4", explanation_en:"Pineal, Pinnacle, Pinion, Pioneer, Piquant.", explanation_hi:"Pineal, Pinnacle, Pinion, Pioneer, Piquant.", hint_en:"Compare letter by letter", hint_hi:"अक्षर दर अक्षर तुलना करें" },
+      { cat:"Word Analogy", text_en:"Hepatology : Liver :: Nephrology : ?", text_hi:"Hepatology : यकृत :: Nephrology : ?", opts_en:["Heart","Kidney","Lungs","Brain"], opts_hi:["हृदय","गुर्दा","फेफड़े","मस्तिष्क"], correct:1, correctAns:"Kidney", explanation_en:"Hepatology is study of Liver, Nephrology is study of Kidney.", explanation_hi:"Hepatology यकृत का अध्ययन है, Nephrology गुर्दे का अध्ययन है।", hint_en:"Medical speciality - organ", hint_hi:"चिकित्सा विशेषज्ञता - अंग" },
+      { cat:"Classification", text_en:"Find the odd one out:\nA) 14 - 210\nB) 18 - 342\nC) 12 - 156\nD) 16 - 260", text_hi:"विषम को पहचानिए:\nA) 14 - 210\nB) 18 - 342\nC) 12 - 156\nD) 16 - 260", opts_en:["A","B","C","D"], opts_hi:["A","B","C","D"], correct:3, correctAns:"D", explanation_en:"n² + n: 14²+14=210; 18²+18=342; 12²+12=156; 16²+16=272 (not 260).", explanation_hi:"n² + n: 14²+14=210; 18²+18=342; 12²+12=156; 16²+16=272 (260 नहीं)।", hint_en:"n² + n pattern", hint_hi:"n² + n पैटर्न" },
+      { cat:"Direction Sense", text_en:"A man walks 10m North, turns left and walks 5m, then turns left and walks 10m. How far is he from the start?", text_hi:"एक व्यक्ति 10 मीटर उत्तर चलता है, बाएँ मुड़कर 5 मीटर चलता है, फिर बाएँ मुड़कर 10 मीटर चलता है। वह प्रारंभ से कितनी दूर है?", opts_en:["5m","10m","15m","20m"], opts_hi:["5 मीटर","10 मीटर","15 मीटर","20 मीटर"], correct:0, correctAns:"5m", explanation_en:"Ends 5m West of start.", explanation_hi:"प्रारंभ से 5 मीटर पश्चिम में समाप्त होता है।", hint_en:"Draw path", hint_hi:"पथ बनाएँ" },
+      { cat:"Arithmetic Reasoning", text_en:"In a group of cows and hens, the number of legs is 14 more than twice the number of heads. Number of cows?", text_hi:"गायों और मुर्गियों के एक समूह में, पैरों की संख्या सिरों की संख्या के दोगुने से 14 अधिक है। गायों की संख्या?", opts_en:["5","7","10","12"], opts_hi:["5","7","10","12"], correct:1, correctAns:"7", explanation_en:"4C + 2H = 2(C+H) + 14 ⇒ 2C = 14 ⇒ C = 7.", explanation_hi:"4C + 2H = 2(C+H) + 14 ⇒ 2C = 14 ⇒ C = 7.", hint_en:"Form equation: legs = 2*heads + 14", hint_hi:"समीकरण बनाएँ: पैर = 2*सिर + 14" },
+      { cat:"Counting Figures", text_en:"Count the number of triangles in the given star.\n[Image: star_triangles_q19.png]", text_hi:"दिए गए तारे में त्रिभुजों की संख्या गिनें।\n[Image: star_triangles_q19.png]", opts_en:["20","18","16","12"], opts_hi:["20","18","16","12"], correct:2, correctAns:"16", explanation_en:"Typical hard level star figure has 16 triangles.", explanation_hi:"सामान्य कठिन स्तर की तारा आकृति में 16 त्रिभुज होते हैं।", hint_en:"Count systematically by size", hint_hi:"आकार के अनुसार व्यवस्थित रूप से गिनें", image:"star_triangles_q19.png" },
+      { cat:"Statement-Assumption", text_en:"Statement: \"Use our soap for glowing skin,\" - An advertisement.\nAssumptions: I. People want glowing skin. II. Other soaps don't work.", text_hi:"कथन: \"चमकती त्वचा के लिए हमारे साबुन का उपयोग करें,\" - एक विज्ञापन।\nपूर्वधारणाएँ: I. लोग चमकती त्वचा चाहते हैं। II. अन्य साबुन काम नहीं करते।", opts_en:["Only I","Only II","Both","Neither"], opts_hi:["केवल I","केवल II","दोनों","कोई भी नहीं"], correct:0, correctAns:"Only I", explanation_en:"The advertisement targets people's desire for glowing skin. II is not implicit.", explanation_hi:"विज्ञापन लोगों की चमकती त्वचा की इच्छा को लक्षित करता है। II अंतर्निहित नहीं है।", hint_en:"Check what is necessarily true for the ad to make sense", hint_hi:"जाँचें कि विज्ञापन को सार्थक बनाने के लिए क्या आवश्यक रूप से सत्य है" },
+      { cat:"Number Series", text_en:"2, 10, 30, 68, 130, ?", text_hi:"2, 10, 30, 68, 130, ?", opts_en:["210","222","230","240"], opts_hi:["210","222","230","240"], correct:1, correctAns:"222", explanation_en:"1³+1, 2³+2, 3³+3... 6³+6 = 222.", explanation_hi:"1³+1, 2³+2, 3³+3... 6³+6 = 222.", hint_en:"n³ + n", hint_hi:"n³ + n" },
+      { cat:"Seating Arrangement", text_en:"6 people A, B, C, D, E, F are in a circle. A is between D and B. F is between C and E. C is to the immediate left of B. Who is opposite A?", text_hi:"6 व्यक्ति A, B, C, D, E, F एक वृत्त में हैं। A, D और B के बीच में है। F, C और E के बीच में है। C, B के ठीक बाएँ है। A के विपरीत कौन है?", opts_en:["E","F","D","C"], opts_hi:["E","F","D","C"], correct:1, correctAns:"F", explanation_en:"Arrangement: D-A-B (C left of B). So order: D, A, B, C, E, F clockwise. F is opposite A.", explanation_hi:"व्यवस्था: D-A-B (C, B के बाएँ)। क्रम: D, A, B, C, E, F दक्षिणावर्त। F, A के विपरीत है।", hint_en:"Draw circle with given conditions", hint_hi:"दी गई शर्तों के साथ वृत्त बनाएँ" },
+      { cat:"Semantic Analogy", text_en:"Aggravate : Alleviate :: Professional : ?", text_hi:"Aggravate : Alleviate :: Professional : ?", opts_en:["Expert","Amateur","Career","Employee"], opts_hi:["विशेषज्ञ","शौकिया","कैरियर","कर्मचारी"], correct:1, correctAns:"Amateur", explanation_en:"Antonyms. Aggravate means worsen, Alleviate means relieve. Professional opposite is Amateur.", explanation_hi:"विलोम। Aggravate का अर्थ बिगाड़ना, Alleviate का अर्थ कम करना। Professional का विलोम Amateur है।", hint_en:"Antonyms", hint_hi:"विलोम शब्द" },
+      { "cat": "Cube & Cuboid", "text_en": "A larger cube of side 4 cm is painted red on all its surfaces and then cut into smaller cubes of side 1 cm each. How many of these smaller cubes will have exactly two faces painted?", "text_hi": "4 सेमी भुजा वाले एक बड़े घन के सभी फलकों को लाल रंग से रंगा गया है और फिर उसे 1 सेमी भुजा वाले छोटे घनों में काटा गया है। इनमें से कितने छोटे घनों के ठीक दो फलक रंगे हुए होंगे?", "opts_en": ["12", "24", "32", "8"], "opts_hi": ["12", "24", "32", "8"], "correct": 1, "correctAns": "24", "explanation_en": "Cubes with exactly 2 faces painted are found on the edges (excluding corners). The formula is 12(n - 2), where n is the number of divisions per edge. Here, 12(4 - 2) = 12 × 2 = 24.", "explanation_hi": "ठीक 2 फलक रंगे हुए घन किनारों पर (कोनों को छोड़कर) पाए जाते हैं। इसका सूत्र 12(n - 2) है, जहाँ n प्रत्येक किनारे के विभाजनों की संख्या है। यहाँ, 12(4 - 2) = 12 × 2 = 24।", "hint_en": "Use the formula 12(n-2) for edges.", "hint_hi": "किनारों के लिए 12(n-2) सूत्र का उपयोग करें।" },
+      { cat:"Data Sufficiency", text_en:"Who is the tallest among P, Q, R?\nI. P is taller than Q.\nII. R is shorter than Q.", text_hi:"P, Q, R में सबसे लंबा कौन है?\nI. P, Q से लंबा है।\nII. R, Q से छोटा है।", opts_en:["I alone","II alone","Both I and II","Neither"], opts_hi:["केवल I","केवल II","दोनों I और II","कोई भी नहीं"], correct:2, correctAns:"Both I and II", explanation_en:"From both: P > Q > R. So P is tallest.", explanation_hi:"दोनों से: P > Q > R। इसलिए P सबसे लंबा है।", hint_en:"Combine inequalities", hint_hi:"असमानताओं को संयोजित करें" }
+    ];
+    
+    const TOTAL_QS = 25;
+    let appState = { userName: localStorage.getItem('ssc_cgl_reason_user') || '', answers: {}, markedSet: new Set(), visitedSet: new Set(), currentIdx: 0, timeLeft: 30 * 60, timerInterval: null, testActive: false, examSubmitted: false, reviewMode: false, currentLang: 'en' };
+
+    function t(key, q) {
+      if (!q) return '';
+      if (appState.currentLang === 'hi') {
+        return q[key+'_hi'] || q[key+'_en'] || '';
+      }
+      return q[key+'_en'] || '';
+    }
+
+    function calculatePercentile(score) { const maxScore = TOTAL_QS * 2; const minScore = -TOTAL_QS * 0.5; let normalized = (score - minScore) / (maxScore - minScore); normalized = Math.min(1, Math.max(0, normalized)); return (Math.pow(normalized, 0.85) * 100).toFixed(2); }
+    function formatTimeSec(sec){ let m = Math.floor(sec/60); let s = sec % 60; return `${m}m ${s}s`; }
+    function getPerformanceTag(score) { if (score >= 40) return "🧠 SSC CGL Champion"; if (score >= 30) return "💪 Excellent"; if (score >= 20) return "⚡ Good effort"; return "📉 Need more practice"; }
+    function speedAnalysis() { const attempted = Object.keys(appState.answers).length; const timeUsed = 1800 - appState.timeLeft; if (timeUsed <= 0) return "0 Q/min"; return (attempted / (timeUsed / 60)).toFixed(2) + " Q/min"; }
+    function estimateRank(percentile) { return Math.round((100 - parseFloat(percentile)) / 100 * 50000); }
+    function showLoading(msg) { document.getElementById('loadingMessage').innerText = msg; document.getElementById('loadingOverlay').classList.remove('hidden'); }
+    function hideLoading() { document.getElementById('loadingOverlay').classList.add('hidden'); }
+    function showToast(title, icon='success', timer=1800) { Swal.fire({ toast: true, position: 'top-end', icon, title, showConfirmButton: false, timer }); }
+    function updateAttemptStats() { const att = Object.keys(appState.answers).length; document.getElementById('attemptCount').innerText = att; document.getElementById('unansweredCount').innerText = TOTAL_QS - att; document.getElementById('trendMsg').innerHTML = att > 12 ? "🔥 Strong pace" : "⚡ Keep improving"; }
+    function persistLocal() { if (!appState.testActive || appState.reviewMode) return; const save = { answers: appState.answers, marked: Array.from(appState.markedSet), visited: Array.from(appState.visitedSet), currentIdx: appState.currentIdx, timeLeft: appState.timeLeft, userName: appState.userName, currentLang: appState.currentLang }; localStorage.setItem('ssc_cgl_reason_progress', JSON.stringify(save)); }
+    function loadSavedProgress() { const saved = localStorage.getItem('ssc_cgl_reason_progress'); if (saved) { try { const d = JSON.parse(saved); if (d.answers && Object.keys(d.answers).length) { appState.answers = d.answers; appState.markedSet = new Set(d.marked); appState.visitedSet = new Set(d.visited); appState.currentIdx = d.currentIdx; appState.timeLeft = d.timeLeft; appState.userName = d.userName || appState.userName; appState.currentLang = d.currentLang || 'en'; document.getElementById('resumeSection').classList.remove('hidden'); } } catch(e){} } }
+    function startTimerUI() { if (appState.timerInterval) clearInterval(appState.timerInterval); appState.timerInterval = setInterval(() => { if (!appState.testActive || appState.reviewMode) return; if (appState.timeLeft <= 0) { clearInterval(appState.timerInterval); finishExamAuto(); } else { appState.timeLeft--; const mins = Math.floor(appState.timeLeft / 60); const secs = appState.timeLeft % 60; document.getElementById('liveTimer').innerText = `${mins}:${secs.toString().padStart(2,'0')}`; persistLocal(); } }, 1000); }
+    async function finishExamAuto() { if (appState.testActive && !appState.examSubmitted) await submitMockExam(); }
+    function renderPaletteGrid() { const grid = document.getElementById('paletteGrid'); grid.innerHTML = ''; for (let i=0; i<TOTAL_QS; i++) { const btn = document.createElement('div'); btn.className = 'pal-num'; btn.innerText = i+1; if (appState.answers[i] !== undefined) btn.classList.add('pal-answered'); else if (appState.markedSet.has(i)) btn.classList.add('pal-marked'); else if (appState.visitedSet.has(i)) btn.classList.add('pal-visited'); if (i === appState.currentIdx) btn.classList.add('pal-current'); btn.onclick = () => { appState.currentIdx = i; renderCurrentQuestion(); }; grid.appendChild(btn); } }
+    function setActiveLangButtons(lang) { document.querySelectorAll('#langSelectorTest .lang-btn, #langSelectorWelcome .lang-btn').forEach(b => { b.classList.toggle('active-lang', b.dataset.lang === lang); }); }
+    function renderCurrentQuestion() {
+      if ((!appState.testActive && !appState.reviewMode && !appState.examSubmitted)) return;
+      const q = QUESTIONS[appState.currentIdx];
+      const existingImg = document.querySelector('.question-image-container');
+      if (existingImg) existingImg.remove();
+      if (q.image && q.image.trim() !== '') {
+        const imgDiv = document.createElement('div');
+        imgDiv.className = 'question-image-container';
+        imgDiv.innerHTML = `<img src="${q.image}" alt="Question Image" onerror="this.style.display='none'">`;
+        const qTextElement = document.getElementById('questionText');
+        qTextElement.parentNode.insertBefore(imgDiv, qTextElement);
+      }
+      appState.visitedSet.add(appState.currentIdx);
+      document.getElementById('currentQno').innerText = appState.currentIdx+1;
+      document.getElementById('questionText').innerHTML = t('text', q).replace(/\n/g, '<br>');
+      document.getElementById('sectionLabel').innerHTML = q.cat;
+      document.getElementById('chapterTagDisplay').innerHTML = `🧩 ${q.cat}`;
+      const optsDiv = document.getElementById('optionsList');
+      optsDiv.innerHTML = '';
+      const opts = t('opts', q);
+      if (Array.isArray(opts)) {
+        opts.forEach((opt, idx) => { let extraClass = ""; if (appState.reviewMode) { if (idx === q.correct) extraClass = "correct-opt"; if (appState.answers[appState.currentIdx] === idx && idx !== q.correct) extraClass = "wrong-opt"; } else { if (appState.answers[appState.currentIdx] === idx) extraClass = "active-opt"; } const optDiv = document.createElement('div'); optDiv.className = `option-item ${extraClass}`; optDiv.innerHTML = `<div class="opt-letter">${String.fromCharCode(65+idx)}</div><div style="flex:1">${opt}</div>`; if (!appState.reviewMode) { optDiv.onclick = () => { if (appState.testActive) { appState.answers[appState.currentIdx] = idx; renderCurrentQuestion(); updateAttemptStats(); showToast("✅ Answer saved", "success", 600); persistLocal(); } }; } optsDiv.appendChild(optDiv); });
+      }
+      if (appState.reviewMode) { const expDiv = document.createElement("div"); expDiv.style.marginTop = "12px"; expDiv.style.padding = "12px"; expDiv.style.borderRadius = "16px"; expDiv.style.background = "#eef2ff"; if (document.body.classList.contains('dark')) expDiv.style.background = "#1e293b"; expDiv.innerHTML = `<strong>📘 Explanation:</strong><br>${t('explanation', q)}<br><button id="exitReviewBtn" class="btn-block" style="margin-top:12px;">🔙 Exit Review</button>`; optsDiv.appendChild(expDiv); document.getElementById('exitReviewBtn')?.addEventListener('click',()=>{ appState.reviewMode=false; window.location.reload(); }); } renderPaletteGrid(); updateAttemptStats(); if(!appState.reviewMode) persistLocal(); }
+    function navigateQuestion(delta) { let newIdx = appState.currentIdx + delta; if (newIdx >= 0 && newIdx < TOTAL_QS) { appState.currentIdx = newIdx; renderCurrentQuestion(); } else showToast(delta>0 ? "📌 Last question" : "📌 First question", "info"); }
+    function showHint() { if(appState.reviewMode) return; const q = QUESTIONS[appState.currentIdx]; Swal.fire({ title: '💡 Smart Hint', html: `<div style="text-align:left;"><p><strong>Q${appState.currentIdx+1}:</strong> ${t('text', q)}</p><p>🔍 ${t('hint', q) || 'Think conceptually'}</p><p>📚 ${q.cat}</p></div>`, icon: 'info' }); }
+    function jumpToUnanswered() { for (let i=0;i<TOTAL_QS;i++) if (appState.answers[i]===undefined) { appState.currentIdx=i; renderCurrentQuestion(); showToast(`🎯 Q ${i+1}`,"info"); return; } showToast("🎉 All answered!","success"); }
+    function jumpToMarked() { let arr=Array.from(appState.markedSet); if(!arr.length){ showToast("⚠️ No marked","info"); return; } let next=arr.find(idx=>idx>appState.currentIdx)??arr[0]; appState.currentIdx=next; renderCurrentQuestion(); showToast(`🏷️ Marked Q${next+1}`,"info"); }
+    async function submitScoreToBackend(score, correct, wrong, accuracy) { try { await fetch(APPS_SCRIPT_URL, { method:'POST', mode:'no-cors', headers:{'Content-Type':'application/json'}, body:JSON.stringify({ name:appState.userName, score, correct, wrong, accuracy, testMode:'SSC_CGL_REASONING_HARD_MOCK3', testCode: CURRENT_TEST_CODE, testName: CURRENT_TEST_NAME, totalQuestions:TOTAL_QS, difficulty:'Hard', section:'Reasoning' }) }); } catch(e){} }
+    async function submitMockExam() { if(!appState.testActive) return; showLoading("🧠 Evaluating..."); appState.testActive=false; appState.examSubmitted=true; clearInterval(appState.timerInterval); let correct=0,wrong=0; for(let i=0;i<TOTAL_QS;i++){ const ans=appState.answers[i]; if(ans!==undefined) { ans===QUESTIONS[i].correct ? correct++ : wrong++; } } const score=correct*2 - wrong*0.5; const accuracy=correct+wrong===0?0:((correct/(correct+wrong))*100).toFixed(1); await submitScoreToBackend(score,correct,wrong,accuracy); localStorage.removeItem('ssc_cgl_reason_progress'); hideLoading(); showResultScreen(score,correct,wrong,accuracy); }
+    function showResultScreen(score,correct,wrong,acc) { document.getElementById('testPanel').classList.add('hidden'); const resDiv=document.getElementById('resultPanel'); resDiv.classList.remove('hidden'); const percentile = calculatePercentile(score); const perfTag = getPerformanceTag(score); const timeUsedSec = 1800 - appState.timeLeft; const speed = speedAnalysis(); const rankEst = estimateRank(percentile); resDiv.innerHTML=`<div class="card-header">🧠 SSC CGL Reasoning Scorecard</div><div style="padding:24px; text-align:center;"><div style="display:grid; grid-template-columns:1fr 1fr; gap:20px;"><div><h3>🏆 Score</h3><span class="result-highlight">${score}</span></div><div><h3>✅ Correct</h3><span style="color:#10b981; font-size:1.8rem;">${correct}</span></div><div><h3>❌ Wrong</h3><span style="color:#ef4444; font-size:1.8rem;">${wrong}</span></div><div><h3>🎯 Accuracy</h3><span style="font-size:1.8rem;">${acc}%</span></div><div><h3>📊 Percentile</h3><span style="font-size:1.8rem; color:#0ea5e9;">${percentile}%</span></div><div><h3>📈 Rank Est.</h3><span style="font-size:1.2rem;">#${rankEst}</span></div><div><h3>⏱️ Time Used</h3><span>${formatTimeSec(timeUsedSec)}</span></div><div><h3>⚡ Speed</h3><span>${speed}</span></div></div><h3 style="margin-top:12px;">${perfTag}</h3><div class="action-row" style="margin-top:24px;"><button id="pdfReportBtn" class="action-btn primary-btn">📄 PDF Report</button><button id="sectionalAnalysisBtn" class="action-btn" style="background:#0f3b2c;color:white;">📊 Sectional</button><button id="exportFullCsvBtn" class="action-btn">📎 Full CSV</button><button id="exportWrongCsvBtn" class="action-btn">⚠️ Wrong CSV</button><button id="leaderboardResultBtn" class="action-btn" style="background:#d97706;color:white;">🏆 Leaderboard</button><button id="reviewTestBtn" class="action-btn" style="background:#0ea5e9;color:white;">🔍 Review Answers</button><button id="newTestBtn" class="action-btn">🔄 New Test</button></div></div>`; 
+      document.getElementById('pdfReportBtn').onclick = () => { const { jsPDF } = window.jspdf; const doc = new jsPDF(); doc.setFontSize(16); doc.text("SSC CGL Reasoning Report", 20, 20); doc.setFontSize(12); doc.text(`Name: ${appState.userName}`, 20, 35); doc.text(`Score: ${score}`, 20, 45); doc.text(`Percentile: ${percentile}%`, 20, 55); doc.save(`SSC_CGL_Reasoning_Report_${appState.userName}.pdf`); };
+      document.getElementById('sectionalAnalysisBtn').onclick=()=>{ let cats={}; for(let i=0;i<TOTAL_QS;i++){ let c=QUESTIONS[i].cat; if(!cats[c]) cats[c]={c:0,w:0,u:0}; let a=appState.answers[i]; if(a!==undefined) a===QUESTIONS[i].correct?cats[c].c++:cats[c].w++; else cats[c].u++; } let html='<h3>Sectional Analysis</h3>'; for(let k in cats){ html+=`<div><strong>${k}</strong> ✅${cats[k].c} ❌${cats[k].w} ⚪${cats[k].u}</div>`; } Swal.fire({title:'SSC CGL Reasoning Sectionals',html:`${html}<button id="closeSecBtn" class="btn-block">Close</button>`,showConfirmButton:false,didRender:()=>document.getElementById('closeSecBtn')?.addEventListener('click',()=>Swal.close())}); };
+      document.getElementById('exportFullCsvBtn').onclick=()=>exportCSV(false); document.getElementById('exportWrongCsvBtn').onclick=()=>exportCSV(true); document.getElementById('leaderboardResultBtn').onclick=()=>renderLeaderboardModal(); document.getElementById('reviewTestBtn').onclick = () => { appState.reviewMode = true; appState.testActive = false; document.getElementById('resultPanel').classList.add('hidden'); document.getElementById('testPanel').classList.remove('hidden'); renderCurrentQuestion(); }; document.getElementById('newTestBtn').onclick=()=>window.location.reload(); }
+    function exportCSV(onlyWrong=false) { let rows=[["Q#","Question","Your","Correct","Status","Topic"]]; for(let i=0;i<TOTAL_QS;i++){ const q=QUESTIONS[i]; let ua=appState.answers[i]; let uaText=ua!==undefined ? (Array.isArray(t('opts',q)) ? t('opts',q)[ua] : "NA") : "NA"; let status=ua===undefined?"Unanswered":ua===q.correct?"Correct":"Wrong"; if(onlyWrong && status!=="Wrong") continue; rows.push([i+1, t('text',q).replace(/\n/g,' '), uaText, q.correctAns, status, q.cat]); } let csv=rows.map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(',')).join('\n'); const blob=new Blob(["\uFEFF"+csv],{type:'text/csv'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=onlyWrong?`wrong_ssc_cgl_reason_${appState.userName}.csv`:`full_ssc_cgl_reason_${appState.userName}.csv`; a.click(); URL.revokeObjectURL(a.href); }
+    async function fetchLeaderboard() { try { showLoading("Leaderboard..."); const res=await fetch(`${APPS_SCRIPT_URL}?action=leaderboard&testCode=${CURRENT_TEST_CODE}`); const data=await res.json(); hideLoading(); return Array.isArray(data)?data:[]; } catch(e){ hideLoading(); return []; } }
+    async function renderLeaderboardModal() { let data=await fetchLeaderboard(); if(!data.length) data=[{name:"SSC CGL Topper",score:48},{name:"Reasoning Pro",score:42}]; data.sort((a,b)=>b.score-a.score); let top50 = data.slice(0,50); let html=`<div><h3>🏆 SSC CGL Reasoning Leaderboard</h3><div style="max-height:400px; overflow-y:auto;"><table style="width:100%; border-collapse:collapse;"><tr><th>Rank</th><th>Name</th><th>Score</th></tr>`; top50.forEach((e,i)=>html+=`<tr><td>${i+1}</td><td>${e.name||"Anonymous"}</td><td>${e.score}</td></tr>`); html+=`</table></div><button id="closeLBGlobal" class="btn-block" style="margin-top:12px;">Close</button></div>`; Swal.fire({title:'',html,showConfirmButton:false,didRender:()=>document.getElementById('closeLBGlobal')?.addEventListener('click',()=>Swal.close())}); }
+    function switchLanguage(lang) { appState.currentLang = lang; setActiveLangButtons(lang); if (appState.testActive || appState.reviewMode) { renderCurrentQuestion(); } persistLocal(); }
+    function init() {
+      document.getElementById('darkModeToggle').onclick=()=>{ document.body.classList.toggle('dark'); document.getElementById('darkModeToggle').innerHTML=document.body.classList.contains('dark')?'<i class="fas fa-sun"></i>':'<i class="fas fa-moon"></i>'; };
+      document.querySelectorAll('#langSelectorWelcome .lang-btn').forEach(b => b.onclick = (e) => switchLanguage(e.target.closest('.lang-btn').dataset.lang));
+      document.querySelectorAll('#langSelectorTest .lang-btn').forEach(b => b.onclick = (e) => switchLanguage(e.target.closest('.lang-btn').dataset.lang));
+      setActiveLangButtons(appState.currentLang);
+      let startX = 0; document.addEventListener('touchstart', e => { startX = e.touches[0].clientX; }); document.addEventListener('touchend', e => { if (!appState.testActive || appState.reviewMode) return; let dx = e.changedTouches[0].clientX - startX; if (Math.abs(dx) > 40) navigateQuestion(dx > 0 ? -1 : 1); });
+      document.getElementById('proceedToInstBtn').onclick=()=>{ const name=document.getElementById('candidateNameField').value.trim(); if(!name){ showToast("⚠️ Enter name","warning"); return; } appState.userName=name; localStorage.setItem('ssc_cgl_reason_user',name); document.getElementById('headerNameDisplay').innerHTML=`<i class="fas fa-user"></i> ${name.substring(0,15)}`; document.getElementById('welcomePanel').classList.add('hidden'); document.getElementById('instructionsPanel').classList.remove('hidden'); };
+      document.getElementById('confirmStartExam').onclick=()=>{ appState.testActive=true; appState.examSubmitted=false; appState.reviewMode=false; appState.answers={}; appState.markedSet.clear(); appState.visitedSet.clear(); appState.currentIdx=0; appState.timeLeft=30*60; localStorage.removeItem('ssc_cgl_reason_progress'); document.getElementById('welcomePanel').classList.add('hidden'); document.getElementById('instructionsPanel').classList.add('hidden'); document.getElementById('testPanel').classList.remove('hidden'); startTimerUI(); renderCurrentQuestion(); updateAttemptStats(); };
+      document.getElementById('backToWelcomeBtn').onclick=()=>{ document.getElementById('welcomePanel').classList.remove('hidden'); document.getElementById('instructionsPanel').classList.add('hidden'); };
+      document.getElementById('prevQMobile').onclick=()=>navigateQuestion(-1); document.getElementById('nextQMobile').onclick=()=>navigateQuestion(1); document.getElementById('markReviewMobile').onclick=()=>{ if(appState.testActive && !appState.reviewMode){ appState.markedSet.has(appState.currentIdx)?appState.markedSet.delete(appState.currentIdx):appState.markedSet.add(appState.currentIdx); renderPaletteGrid(); } }; document.getElementById('hintBtnMobile').onclick=()=>showHint(); document.getElementById('clearMobile').onclick=()=>{ if(appState.testActive && !appState.reviewMode){ delete appState.answers[appState.currentIdx]; renderCurrentQuestion(); updateAttemptStats(); } }; document.getElementById('saveAndNextMobile').onclick=()=>{ if(appState.answers[appState.currentIdx]!==undefined) navigateQuestion(1); else showToast("⚠️ Select an option","error"); }; document.getElementById('finalSubmitTestBtn').onclick=()=>{ if(appState.testActive) Swal.fire({ title:"Submit?", text:"You cannot edit later.", icon:"question", showCancelButton:true }).then(r=>{ if(r.isConfirmed) submitMockExam(); }); }; document.getElementById('pauseSaveBtn').onclick=()=>{ persistLocal(); showToast("💾 Progress saved","success"); }; document.getElementById('fullScreenBtn').onclick=()=>{ if(!document.fullscreenElement) document.documentElement.requestFullscreen(); else document.exitFullscreen(); }; document.getElementById('quickNavBtn').onclick=()=>jumpToUnanswered(); document.getElementById('jumpMarkedBtn').onclick=()=>jumpToMarked(); document.getElementById('viewLiveLeaderboardBtn').onclick=()=>renderLeaderboardModal(); document.getElementById('resumeMockBtn').onclick=()=>{ const saved=localStorage.getItem('ssc_cgl_reason_progress'); if(saved){ const d=JSON.parse(saved); appState.answers=d.answers; appState.markedSet=new Set(d.marked); appState.visitedSet=new Set(d.visited); appState.currentIdx=d.currentIdx; appState.timeLeft=d.timeLeft; appState.userName=d.userName; appState.currentLang = d.currentLang || 'en'; setActiveLangButtons(appState.currentLang); appState.testActive=true; appState.reviewMode=false; document.getElementById('headerNameDisplay').innerHTML=`<i class="fas fa-user"></i> ${appState.userName.substring(0,15)}`; document.getElementById('welcomePanel').classList.add('hidden'); document.getElementById('testPanel').classList.remove('hidden'); renderCurrentQuestion(); startTimerUI(); updateAttemptStats(); } else showToast("⚠️ No saved progress","error"); }; document.getElementById('quickStatsBtn').onclick = () => showToast("📈 Complete test to view detailed stats", "info"); document.getElementById('floatPrevBtn').onclick=()=>navigateQuestion(-1); document.getElementById('floatNextBtn').onclick=()=>navigateQuestion(1);
+      loadSavedProgress(); if(appState.userName){ document.getElementById('headerNameDisplay').innerHTML=`<i class="fas fa-user"></i> ${appState.userName.substring(0,15)}`; document.getElementById('candidateNameField').value=appState.userName; }
+    }
+    init();
+  })();
+</script>
+</body>
+</html>
